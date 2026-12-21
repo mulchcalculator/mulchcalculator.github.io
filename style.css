@@ -16,6 +16,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
 .topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.12rem;text-decoration:none;color:#fff;letter-spacing:-.01em}
 .brand svg{flex:none}
+.brand-logo{width:38px;height:38px;border-radius:9px;background:#fffdf7;object-fit:cover;flex:none}
 .brand span{color:var(--amber)}
 .topbar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 .topbar nav a{text-decoration:none;color:#dcebe0;font-weight:600;font-size:.92rem;padding:7px 10px;border-radius:9px}
