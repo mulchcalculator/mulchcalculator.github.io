@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulch Calculator – How Many Bags or Cubic Yards Do I Need?</title>
+<meta name="description" content="Free mulch calculator: enter your bed size and depth to get cubic yards, cubic feet and the exact number of mulch bags you need, plus a bags-vs-bulk cost comparison. Works in US and metric units.">
+<link rel="canonical" href="https://mulchcalculator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mulch Calculator">
+<meta property="og:title" content="Mulch Calculator – How Many Bags or Cubic Yards Do I Need?">
+<meta property="og:description" content="Work out exactly how much mulch your beds need: bags, cubic yards, cubic metres and cost, for rectangular beds, circles and tree rings.">
+<meta property="og:url" content="https://mulchcalculator.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231e4634' d='M16 2C9 8 5 14 5 20a11 11 0 0 0 22 0C27 14 23 8 16 2z'/%3E%3Cpath fill='%23e8a33d' d='M16 8v18' stroke='%23e8a33d' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+[
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mulch Calculator",
+  "url": "https://mulchcalculator.github.io/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculate how many bags or cubic yards of mulch you need for rectangular beds, circular beds and tree rings, with a bags-vs-bulk cost comparison."
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How many bags of mulch do I need?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Multiply your bed area in square feet by the mulch depth in inches and divide by 12 to get cubic feet, then divide by the bag size. A 100 sq ft bed at 3 inches deep needs 25 cubic feet, which is 13 bags of 2 cu ft. The calculator above does this for you and rounds up so you never run short."}},
+    {"@type": "Question", "name": "How many bags of mulch are in a cubic yard?",
+     "acceptedAnswer": {"@type": "Answer", "text": "One cubic yard is 27 cubic feet, so it equals 13.5 bags of 2 cu ft, 18 bags of 1.5 cu ft, or 9 bags of 3 cu ft."}},
+    {"@type": "Question", "name": "How deep should mulch be?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Most beds need 2 to 4 inches (5 to 10 cm). Use about 3 inches for a new bed, 2 inches when topping up, and up to 4 inches of coarse bark or wood chips for weed suppression. Keep mulch a few inches away from tree trunks and plant stems."}},
+    {"@type": "Question", "name": "How much area does one bag of mulch cover?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A standard 2 cu ft bag covers about 12 sq ft at 2 inches deep, 8 sq ft at 3 inches deep, and 6 sq ft at 4 inches deep. A 50 litre bag covers about 1 square metre at 5 cm deep."}},
+    {"@type": "Question", "name": "Is bagged or bulk mulch cheaper?",
+     "acceptedAnswer": {"@type": "Answer", "text": "For small jobs under about one cubic yard, bags are usually cheaper once delivery fees are added. For larger amounts, bulk mulch delivered by the cubic yard (or cubic metre) almost always costs less per unit. Enter your local prices in the calculator to compare both totals."}},
+    {"@type": "Question", "name": "How much mulch do I need around a tree?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Measure the diameter of the ring you want to mulch and choose the tree ring shape in the calculator. A 6 ft diameter ring at 3 inches deep needs roughly 7 cubic feet, about 4 bags of 2 cu ft, leaving a small gap around the trunk."}}
+  ]
+}
+]
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="./" aria-label="Mulch Calculator home">
+<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="#e8a33d" d="M16 2C9 8 5 14 5 20a11 11 0 0 0 22 0C27 14 23 8 16 2z"/><path d="M16 9v17" stroke="#1e4634" stroke-width="2.4" stroke-linecap="round"/></svg>
+Mulch<span>Calculator</span></a>
+<nav aria-label="Guides">
+<a href="./">Calculator</a>
+<a href="how-many-bags-of-mulch.html">How many bags?</a>
+<a href="mulch-cost.html">Mulch cost</a>
+<a href="how-deep-should-mulch-be.html">Mulch depth</a>
+<a href="mulch-coverage-chart.html">Coverage chart</a>
+</nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>Mulch Calculator: <span class="hl">how many bags or cubic yards</span> do you need?</h1>
+<p class="lede">Measure your beds, pick a depth, and get the exact amount of mulch to buy — in bags, cubic yards, cubic feet or cubic metres — with a bags-vs-bulk cost comparison so you don't overpay or run short halfway through the job.</p>
+<div class="quick"><span>Rectangular &amp; round beds</span><span>Tree rings</span><span>Multiple beds</span><span>US &amp; metric units</span><span>Cost comparison</span></div>
+</div></section>
+
+<main><div class="wrap">
+
+<section class="card" id="calculator" aria-label="Mulch calculator">
+  <div class="calc-head">
+    <h2>Calculate your mulch</h2>
+    <div class="toggle" role="group" aria-label="Units">
+      <button type="button" id="unitUs" aria-pressed="true">US (ft / in)</button>
+      <button type="button" id="unitMetric" aria-pressed="false">Metric (m / cm)</button>
+    </div>
+  </div>
+  <p class="muted">Add every bed you plan to mulch. Results update as you type. An example bed is filled in so you can see how it works — just overwrite the numbers with your own measurements.</p>
+
+  <div id="beds"></div>
+  <div class="btn-row">
+    <button type="button" class="btn ghost" id="addBed">+ Add another bed</button>
+    <button type="button" class="btn ghost" id="clearAll">Clear all</button>
+  </div>
+
+  <h3>Depth &amp; bag size</h3>
+  <div class="grid">
+    <div class="field">
+      <label for="depth">Mulch depth (<span class="depth-unit">inches</span>) <span class="hint">2–4 in is typical</span></label>
+      <input id="depth" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+    </div>
+    <div class="field">
+      <label for="extra">Extra for settling (%) <span class="hint">optional</span></label>
+      <input id="extra" type="number" inputmode="decimal" min="0" step="1" value="0">
+    </div>
+    <div class="field">
+      <label for="bagSize">Bag size</label>
+      <select id="bagSize"></select>
+    </div>
+  </div>
+  <p class="depth-note" id="depthNote"></p>
+
+  <h3>Cost comparison <span class="muted" style="font-weight:400;font-size:.92rem">(optional — enter your local prices)</span></h3>
+  <div class="grid">
+    <div class="field">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="$" selected>$ Dollar</option>
+        <option value="£">£ Pound</option>
+        <option value="€">€ Euro</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="priceBag">Price per bag (<span class="cur">$</span>)</label>
+      <input id="priceBag" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 4.50">
+    </div>
+    <div class="field">
+      <label for="priceBulk">Bulk price per <span class="bulk-unit">cubic yard</span> (<span class="cur">$</span>)</label>
+      <input id="priceBulk" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 40">
+    </div>
+    <div class="field">
+      <label for="delivery">Delivery fee (<span class="cur">$</span>) <span class="hint">bulk only</span></label>
+      <input id="delivery" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 50">
+    </div>
+  </div>
+
+  <div class="results" aria-live="polite">
+    <h3>Your mulch estimate</h3>
+    <p class="empty" id="emptyMsg">Enter a bed size and depth above and your estimate will appear here.</p>
+    <div class="result-grid" id="resultGrid" hidden>
+      <div class="result-box"><span class="num" id="rBags">–</span><span class="lbl" id="rBagsLbl">bags needed</span></div>
+      <div class="result-box"><span class="num" id="rYards">–</span><span class="lbl">cubic yards (bulk order)</span></div>
+      <div class="result-box"><span class="num" id="rFeet">–</span><span class="lbl">cubic feet</span></div>
+      <div class="result-box"><span class="num" id="rMetres">–</span><span class="lbl" id="rMetresLbl">cubic metres</span></div>
+      <div class="result-box"><span class="num" id="rArea">–</span><span class="lbl" id="rAreaLbl">total bed area</span></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <p class="muted" style="font-size:.9rem;margin-top:12px">Estimates only. Bag sizes and bulk quantities vary by supplier — check the label, and consider rounding a bulk order up to the nearest half yard (or 0.5 m³), since that is how most landscape yards sell it.</p>
+</section>
+
+<article class="card prose">
+<h2>How the mulch calculator works</h2>
+<p>Every mulch question comes down to the same simple idea: mulch is sold by volume, but you spread it over an area. So the calculator first works out the total area of your beds, multiplies it by the depth you want, and converts that volume into the units you actually buy in — bags from the store, or cubic yards (or cubic metres) delivered in bulk.</p>
+<p>Rectangular beds are length × width. Round beds and the ring around a tree are worked out from their diameter using the circle area formula, and for a tree ring the calculator subtracts the small unmulched circle around the trunk, because piling mulch against bark — the dreaded "mulch volcano" — traps moisture and invites rot and pests. If you have several beds, add them all with the <em>Add another bed</em> button and the totals combine automatically, which is exactly how you would order: one delivery or one trip to the store for the whole garden.</p>
+
+<div class="formula">
+<p>The formula (US units):</p>
+<p>Cubic feet = area (sq ft) × depth (inches) ÷ 12</p>
+<p>Cubic yards = cubic feet ÷ 27 &nbsp;·&nbsp; Bags = cubic feet ÷ bag size, rounded up</p>
+<p>The formula (metric): cubic metres = area (m²) × depth (cm) ÷ 100</p>
+</div>
+
+<p>So a bed of 100 square feet mulched 3 inches deep needs 100 × 3 ÷ 12 = 25 cubic feet. That is 0.93 cubic yards for a bulk order, or 13 standard 2 cu ft bags (25 ÷ 2 = 12.5, rounded up because you cannot buy half a bag). The one conversion worth remembering is that <strong>one cubic yard equals 27 cubic feet, which is 13.5 bags of 2 cu ft</strong> — that single number lets you compare a bulk quote against bag prices on the spot.</p>
+
+<h2>How deep should mulch be?</h2>
+<p>Depth is where most people waste money or short-change their plants. For most landscape beds, <strong>2 to 4 inches (5 to 10 cm)</strong> is the sweet spot. Around 3 inches suits a brand-new bed, 2 inches is plenty when you are topping up last year's layer, and coarse bark or wood chips can go up to 4 inches where weed suppression matters most. Fine or shredded mulch should stay nearer 1 to 2 inches because it compacts and can shed water.</p>
+<p>Going deeper is not better. Very thick mulch keeps rain from reaching the soil, encourages roots to grow up into the mulch instead of down, and can suffocate shallow-rooted plants. Whatever depth you choose, keep mulch a few inches away from tree trunks, shrub stems and the siding of the house. Our full guide to <a href="how-deep-should-mulch-be.html">how deep mulch should be</a> covers depths by mulch type and situation.</p>
+
+<h2>Mulch coverage at a glance</h2>
+<p>These are the numbers gardeners ask for most. The full <a href="mulch-coverage-chart.html">mulch coverage chart</a> has more bed sizes and depths, including metric bags.</p>
+<div class="tablewrap"><table>
+<caption>How much mulch common bed sizes need</caption>
+<thead><tr><th>Bed area</th><th>At 2 in deep</th><th>At 3 in deep</th><th>At 4 in deep</th></tr></thead>
+<tbody>
+<tr><td>50 sq ft</td><td>0.31 yd³ · 5 bags</td><td>0.46 yd³ · 7 bags</td><td>0.62 yd³ · 9 bags</td></tr>
+<tr><td>100 sq ft</td><td>0.62 yd³ · 9 bags</td><td>0.93 yd³ · 13 bags</td><td>1.23 yd³ · 17 bags</td></tr>
+<tr><td>200 sq ft</td><td>1.23 yd³ · 17 bags</td><td>1.85 yd³ · 25 bags</td><td>2.47 yd³ · 34 bags</td></tr>
+<tr><td>500 sq ft</td><td>3.09 yd³ · 42 bags</td><td>4.63 yd³ · 63 bags</td><td>6.17 yd³ · 84 bags</td></tr>
+<tr><td>1,000 sq ft</td><td>6.17 yd³ · 84 bags</td><td>9.26 yd³ · 125 bags</td><td>12.35 yd³ · 167 bags</td></tr>
+</tbody></table></div>
+<p class="muted">Bags are the standard 2 cu ft size, rounded up. One cubic yard covers 162 sq ft at 2 inches, 108 sq ft at 3 inches, and 81 sq ft at 4 inches.</p>
+
+<h2>Worked examples</h2>
+<h3>A foundation bed, 20 ft × 4 ft at 3 inches</h3>
+<p>Area is 80 sq ft. Volume is 80 × 3 ÷ 12 = <strong>20 cubic feet</strong>, which is <strong>0.74 cubic yards</strong> in bulk or exactly <strong>10 bags</strong> of 2 cu ft. This is the example pre-filled in the calculator above — a job this size is usually cheapest in bags unless you are ordering bulk for other beds at the same time.</p>
+<h3>A round bed, 10 ft across at 3 inches</h3>
+<p>A circle's area is π × radius², so a 10 ft diameter bed covers about 78.5 sq ft — noticeably less than a 10 × 10 ft square. At 3 inches deep that is roughly <strong>19.6 cubic feet</strong>, or 10 bags of 2 cu ft rounded up. Measuring a round bed as if it were square is one of the most common ways people overbuy by about a fifth.</p>
+<h3>A metric garden, 10 m × 2 m at 7.5 cm</h3>
+<p>Area is 20 m². Volume is 20 × 7.5 ÷ 100 = <strong>1.5 cubic metres</strong> (1,500 litres), which is 30 bags of 50 litres. Switch the calculator to metric and it will show bags in the 40–100 litre sizes sold in the UK and Europe.</p>
+
+<h2>Bags or bulk: which is cheaper?</h2>
+<p>Bagged mulch is convenient, clean and easy to carry to awkward spots, but you pay for the packaging. Bulk mulch is far cheaper per cubic yard, yet delivery fees and minimum orders can wipe out the saving on small jobs. As a rule of thumb, <strong>under about one cubic yard, bags usually win; above two cubic yards, bulk almost always wins</strong> — especially if you can collect it yourself in a truck or trailer and skip the delivery fee entirely.</p>
+<p>That is why the calculator includes a cost comparison: enter your local price per bag, the bulk price per cubic yard (or cubic metre), and any delivery fee, and it totals both options for your exact quantity. Typical prices, and what drives them, are covered in our <a href="mulch-cost.html">mulch cost guide</a>. If you only need the bag count, the <a href="how-many-bags-of-mulch.html">how many bags of mulch</a> guide walks through it step by step.</p>
+
+<h2>Common mulch mistakes</h2>
+<ul>
+<li><strong>Measuring the whole garden instead of the beds.</strong> Paths, lawn and paving don't need mulch. Measure each bed separately and add them in the calculator.</li>
+<li><strong>Forgetting existing mulch.</strong> When topping up, enter only the depth you are adding, not the final depth — and check what is already there first, because sometimes the old layer just needs raking over.</li>
+<li><strong>Ignoring bag size.</strong> Bags are sold as 1.5, 2 and 3 cu ft (and 40–100 litres in metric countries). A "cheap" bag that is smaller is not cheap. Always compare price per cubic foot or per litre.</li>
+<li><strong>Rounding down.</strong> Running out with one corner left bare means another trip. The calculator always rounds bags up; adding 5–10% extra for settling and uneven ground is sensible on large beds.</li>
+<li><strong>Mulch volcanoes.</strong> Never pile mulch against a tree trunk. Keep a hand's width of bare soil around the trunk and let the root flare show.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How many bags of mulch do I need?</summary>
+<p>Multiply your bed area in square feet by the depth in inches and divide by 12 to get cubic feet, then divide by the bag size. A 100 sq ft bed at 3 inches needs 25 cubic feet, which is 13 bags of 2 cu ft. The calculator above does this for you, for as many beds as you add, and rounds up so you never run short.</p></details>
+<details><summary>How many bags of mulch are in a cubic yard?</summary>
+<p>One cubic yard is 27 cubic feet, so it equals 13.5 bags of 2 cu ft, 18 bags of 1.5 cu ft, or 9 bags of 3 cu ft. In metric, one cubic metre is 1,000 litres — twenty 50 litre bags.</p></details>
+<details><summary>How deep should mulch be?</summary>
+<p>Most beds need 2 to 4 inches (5 to 10 cm): about 3 inches for a new bed, 2 inches for a top-up, and up to 4 inches of coarse bark or wood chips for weed suppression. Keep mulch a few inches away from trunks and stems. See the <a href="how-deep-should-mulch-be.html">mulch depth guide</a> for details by mulch type.</p></details>
+<details><summary>How much area does one bag of mulch cover?</summary>
+<p>A standard 2 cu ft bag covers about 12 sq ft at 2 inches deep, 8 sq ft at 3 inches, and 6 sq ft at 4 inches. A 50 litre bag covers about 1 m² at 5 cm deep, or roughly two-thirds of a square metre at 7.5 cm.</p></details>
+<details><summary>Is bagged or bulk mulch cheaper?</summary>
+<p>For small jobs under about one cubic yard, bags are usually cheaper once delivery is added. For larger amounts, bulk mulch by the cubic yard or cubic metre almost always costs less per unit. Enter your local prices in the calculator to compare both totals for your job.</p></details>
+<details><summary>How much mulch do I need around a tree?</summary>
+<p>Choose the tree ring shape in the calculator and enter the ring's outer diameter. A 6 ft diameter ring at 3 inches deep needs roughly 7 cubic feet — about 4 bags of 2 cu ft — leaving a small gap around the trunk.</p></details>
+</article>
+
+<section class="card">
+<h2>More mulch guides</h2>
+<div class="guide-grid">
+<a class="guide-card" href="how-many-bags-of-mulch.html"><strong>How many bags of mulch do I need?</strong><span>The step-by-step method, with bag sizes explained and a quick-reference table.</span></a>
+<a class="guide-card" href="mulch-cost.html"><strong>How much does mulch cost?</strong><span>Typical bag and bulk prices, delivery fees, and when bulk beats bags.</span></a>
+<a class="guide-card" href="how-deep-should-mulch-be.html"><strong>How deep should mulch be?</strong><span>The right depth for new beds, top-ups, trees and different mulch types.</span></a>
+<a class="guide-card" href="mulch-coverage-chart.html"><strong>Mulch coverage chart</strong><span>How far a bag, a cubic yard and a cubic metre go at every depth.</span></a>
+</div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+<nav class="fnav" aria-label="Site">
+<a href="./">Mulch Calculator</a>
+<a href="how-many-bags-of-mulch.html">How many bags?</a>
+<a href="mulch-cost.html">Mulch cost</a>
+<a href="how-deep-should-mulch-be.html">Mulch depth</a>
+<a href="mulch-coverage-chart.html">Coverage chart</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms of Use</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Free mulch calculator and guides for home gardeners. Estimates only — check bag labels and confirm quantities and prices with your supplier before ordering.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var unit = "us"; // "us" | "metric"
+var FT_PER_M = 3.280839895, SQFT_PER_SQM = 10.76391042;
+var CUFT_PER_CUM = 35.31466672, CUFT_M3 = 0.028316846592;
+var bedsEl = document.getElementById("beds");
+var $ = function(id){ return document.getElementById(id); };
+
+function num(el){ var v = parseFloat(el.value); return (isFinite(v) && v > 0) ? v : 0; }
+function fmt(n, dec){
+  if (!isFinite(n) || n === 0) return "0";
+  return n.toLocaleString("en-US", {maximumFractionDigits: dec, minimumFractionDigits: 0});
+}
+function money(cur, n){
+  return cur + n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function dimLabel(){ return unit === "us" ? "(ft)" : "(m)"; }
+
+function bedHTML(){
+  return '<div class="bed-head"><strong class="bed-title">Bed</strong>' +
+    '<button type="button" class="btn ghost small remove">Remove</button></div>' +
+    '<div class="grid">' +
+      '<div class="field"><label>Bed shape</label>' +
+        '<select class="shape">' +
+          '<option value="rect" selected>Rectangle</option>' +
+          '<option value="circle">Circle / round bed</option>' +
+          '<option value="ring">Tree ring</option>' +
+        '</select></div>' +
+      '<div class="field f-rect"><label>Length <span class="dim-unit">(ft)</span></label>' +
+        '<input class="dim length" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 20"></div>' +
+      '<div class="field f-rect"><label>Width <span class="dim-unit">(ft)</span></label>' +
+        '<input class="dim width" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 4"></div>' +
+      '<div class="field f-circle" hidden><label>Diameter <span class="dim-unit">(ft)</span></label>' +
+        '<input class="dim diameter" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 10"></div>' +
+      '<div class="field f-ring" hidden><label>Ring outer diameter <span class="dim-unit">(ft)</span></label>' +
+        '<input class="dim outer" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 6"></div>' +
+      '<div class="field f-ring" hidden><label>Gap around trunk <span class="dim-unit">(ft)</span> <span class="hint">diameter</span></label>' +
+        '<input class="dim inner" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 1"></div>' +
+    '</div>';
+}
+
+function addBed(values){
+  var div = document.createElement("div");
+  div.className = "bed";
+  div.innerHTML = bedHTML();
+  bedsEl.appendChild(div);
+  if (values){
+    if (values.length != null) div.querySelector(".length").value = values.length;
+    if (values.width != null) div.querySelector(".width").value = values.width;
+  }
+  renumber();
+  return div;
+}
+function renumber(){
+  var beds = bedsEl.querySelectorAll(".bed");
+  beds.forEach(function(b, i){
+    b.querySelector(".bed-title").textContent = "Bed " + (i + 1);
+    b.querySelector(".remove").style.visibility = beds.length > 1 ? "visible" : "hidden";
+  });
+}
+function applyShape(bed){
+  var shape = bed.querySelector(".shape").value;
+  bed.querySelectorAll(".f-rect").forEach(function(f){ f.hidden = shape !== "rect"; });
+  bed.querySelectorAll(".f-circle").forEach(function(f){ f.hidden = shape !== "circle"; });
+  bed.querySelectorAll(".f-ring").forEach(function(f){ f.hidden = shape !== "ring"; });
+}
+function bedArea(bed){ // in current unit^2
+  var shape = bed.querySelector(".shape").value;
+  if (shape === "rect"){
+    return num(bed.querySelector(".length")) * num(bed.querySelector(".width"));
+  }
+  if (shape === "circle"){
+    var r = num(bed.querySelector(".diameter")) / 2;
+    return Math.PI * r * r;
+  }
+  var ro = num(bed.querySelector(".outer")) / 2;
+  var ri = num(bed.querySelector(".inner")) / 2;
+  return Math.max(0, Math.PI * (ro * ro - ri * ri));
+}
+
+function fillBagSizes(){
+  var sel = $("bagSize");
+  sel.innerHTML = "";
+  var opts = unit === "us"
+    ? [["1.5","1.5 cu ft bag"],["2","2 cu ft bag (standard)"],["3","3 cu ft bag"]]
+    : [["40","40 litre bag"],["50","50 litre bag (standard)"],["60","60 litre bag"],["100","100 litre bag"]];
+  opts.forEach(function(o){
+    var el = document.createElement("option");
+    el.value = o[0]; el.textContent = o[1];
+    if ((unit === "us" && o[0] === "2") || (unit === "metric" && o[0] === "50")) el.selected = true;
+    sel.appendChild(el);
+  });
+}
+
+function calculate(){
+  var areaUnit = 0;
+  bedsEl.querySelectorAll(".bed").forEach(function(b){ areaUnit += bedArea(b); });
+  var areaM2 = unit === "us" ? areaUnit / SQFT_PER_SQM : areaUnit;
+  var depthVal = num($("depth"));
+  var depthM = unit === "us" ? depthVal * 0.0254 : depthVal / 100;
+  var extra = num($("extra"));
+  var volM3 = areaM2 * depthM * (1 + extra / 100);
+  var cuFt = volM3 * CUFT_PER_CUM;
+  var cuYd = cuFt / 27;
+  var litres = volM3 * 1000;
+  var bagVal = parseFloat($("bagSize").value) || 0;
+  var bagM3 = unit === "us" ? bagVal * CUFT_M3 : bagVal / 1000;
+  var bags = (volM3 > 0 && bagM3 > 0) ? Math.ceil(volM3 / bagM3 - 1e-9) : 0;
+
+  // depth guidance
+  var note = $("depthNote");
+  var depthIn = unit === "us" ? depthVal : depthVal / 2.54;
+  note.className = "depth-note";
+  if (depthVal === 0){ note.textContent = ""; }
+  else if (depthIn < 2){
+    note.textContent = "That is thinner than the usual 2–4 in (5–10 cm). Fine for a light top-up, but weeds may push through.";
+    note.className = "depth-note warn";
+  } else if (depthIn > 4){
+    note.textContent = "That is deeper than the usual 2–4 in (5–10 cm). Very thick mulch can block rain and suffocate roots — double-check before ordering.";
+    note.className = "depth-note warn";
+  } else {
+    note.textContent = "Good depth: 2–4 in (5–10 cm) suits most beds; about 3 in (7.5 cm) for a new bed.";
+  }
+
+  var hasResult = volM3 > 0;
+  $("emptyMsg").hidden = hasResult;
+  $("resultGrid").hidden = !hasResult;
+  var verdict = $("verdict");
+  if (!hasResult){ verdict.textContent = ""; return; }
+
+  $("rBags").innerHTML = fmt(bags, 0) + ' <span class="unit">bags</span>';
+  $("rBagsLbl").textContent = "bags needed (" +
+    (unit === "us" ? fmt(bagVal, 1) + " cu ft" : fmt(bagVal, 0) + " litre") + " bags, rounded up)";
+  $("rYards").innerHTML = fmt(cuYd, 2) + ' <span class="unit">yd³</span>';
+  $("rFeet").innerHTML = fmt(cuFt, 1) + ' <span class="unit">ft³</span>';
+  $("rMetres").innerHTML = fmt(volM3, 2) + ' <span class="unit">m³</span>';
+  $("rMetresLbl").textContent = "cubic metres (" + fmt(litres, 0) + " litres)";
+  if (unit === "us"){
+    $("rArea").innerHTML = fmt(areaUnit, 1) + ' <span class="unit">sq ft</span>';
+    $("rAreaLbl").textContent = "total bed area (" + fmt(areaM2, 1) + " m²)";
+  } else {
+    $("rArea").innerHTML = fmt(areaUnit, 1) + ' <span class="unit">m²</span>';
+    $("rAreaLbl").textContent = "total bed area (" + fmt(areaUnit * SQFT_PER_SQM, 0) + " sq ft)";
+  }
+
+  // cost comparison
+  var cur = $("currency").value;
+  var priceBag = num($("priceBag")), priceBulk = num($("priceBulk")), delivery = num($("delivery"));
+  var bagsCost = priceBag > 0 ? bags * priceBag : null;
+  var bulkQty = unit === "us" ? cuYd : volM3;
+  var bulkCost = priceBulk > 0 ? bulkQty * priceBulk + delivery : null;
+  if (bagsCost !== null && bulkCost !== null){
+    var bulkDesc = fmt(bulkQty, 2) + (unit === "us" ? " yd³" : " m³") + " bulk" +
+      (delivery > 0 ? " incl. delivery" : "");
+    if (Math.abs(bagsCost - bulkCost) < 0.005){
+      verdict.textContent = "Cost: bags " + money(cur, bagsCost) + " vs " + bulkDesc + " " +
+        money(cur, bulkCost) + " — it's a tie. Pick whichever is easier to handle.";
+    } else if (bagsCost < bulkCost){
+      verdict.textContent = "Cost: bags " + money(cur, bagsCost) + " vs " + bulkDesc + " " +
+        money(cur, bulkCost) + ". Bags are cheaper by " + money(cur, bulkCost - bagsCost) + " for this job.";
+    } else {
+      verdict.textContent = "Cost: " + bulkDesc + " " + money(cur, bulkCost) + " vs bags " +
+        money(cur, bagsCost) + ". Bulk is cheaper by " + money(cur, bagsCost - bulkCost) + " for this job.";
+    }
+  } else if (bagsCost !== null){
+    verdict.textContent = "Cost in bags: " + bags + " × " + money(cur, priceBag) + " = " + money(cur, bagsCost) +
+      ". Add a bulk price to compare.";
+  } else if (bulkCost !== null){
+    verdict.textContent = "Bulk cost: " + fmt(bulkQty, 2) + (unit === "us" ? " yd³" : " m³") + " = " +
+      money(cur, bulkCost) + (delivery > 0 ? " including delivery" : "") + ". Add a bag price to compare.";
+  } else {
+    verdict.textContent = "";
+  }
+}
+
+function setUnit(next){
+  if (next === unit) return;
+  // convert existing dimension + depth values
+  bedsEl.querySelectorAll(".dim").forEach(function(inp){
+    var v = parseFloat(inp.value);
+    if (!isFinite(v) || v <= 0) { if (inp.value !== "") inp.value = ""; return; }
+    inp.value = next === "metric" ? Math.round(v / FT_PER_M * 100) / 100
+                                  : Math.round(v * FT_PER_M * 10) / 10;
+  });
+  var d = parseFloat($("depth").value);
+  if (isFinite(d) && d > 0){
+    $("depth").value = next === "metric" ? Math.round(d * 2.54 * 10) / 10
+                                         : Math.round(d / 2.54 * 10) / 10;
+  }
+  unit = next;
+  $("unitUs").setAttribute("aria-pressed", unit === "us" ? "true" : "false");
+  $("unitMetric").setAttribute("aria-pressed", unit === "metric" ? "true" : "false");
+  document.querySelectorAll(".dim-unit").forEach(function(s){ s.textContent = dimLabel(); });
+  document.querySelector(".depth-unit").textContent = unit === "us" ? "inches" : "cm";
+  document.querySelector(".bulk-unit").textContent = unit === "us" ? "cubic yard" : "cubic metre";
+  fillBagSizes();
+  calculate();
+}
+
+$("unitUs").addEventListener("click", function(){ setUnit("us"); });
+$("unitMetric").addEventListener("click", function(){ setUnit("metric"); });
+$("addBed").addEventListener("click", function(){ addBed(); calculate(); });
+$("clearAll").addEventListener("click", function(){
+  bedsEl.innerHTML = "";
+  addBed();
+  ["priceBag","priceBulk","delivery"].forEach(function(id){ $(id).value = ""; });
+  $("extra").value = "0";
+  calculate();
+});
+$("currency").addEventListener("change", function(){
+  var cur = $("currency").value;
+  document.querySelectorAll(".cur").forEach(function(s){ s.textContent = cur; });
+  calculate();
+});
+document.getElementById("calculator").addEventListener("input", calculate);
+document.getElementById("calculator").addEventListener("change", function(e){
+  if (e.target.classList && e.target.classList.contains("shape")){
+    applyShape(e.target.closest(".bed"));
+  }
+  calculate();
+});
+bedsEl.addEventListener("click", function(e){
+  if (e.target.classList && e.target.classList.contains("remove")){
+    e.target.closest(".bed").remove();
+    renumber();
+    calculate();
+  }
+});
+
+fillBagSizes();
+addBed({length: 20, width: 4});
+calculate();
+})();
+</script>
+</body>
+</html>
