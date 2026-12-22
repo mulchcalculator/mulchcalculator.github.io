@@ -118,6 +118,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
 footer a{color:#f0e9d6;text-decoration:none;font-weight:600;font-size:.94rem}
 footer a:hover{color:var(--amber)}
 footer p{font-size:.9rem;color:#a9c2ae;margin:0}
+footer .sister-label{font-weight:700;color:var(--amber);font-size:.94rem}
 @media (max-width:560px){
   .card{padding:18px}
   .toggle{margin-left:0}
